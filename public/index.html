@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realtime Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Login / Register -->
+  <div id="auth-screen" class="auth hidden">
+    <div class="auth-card">
+      <h1>💬 Chat App</h1>
+      <div class="tabs">
+        <button id="tab-login" class="active">Login</button>
+        <button id="tab-register">Register</button>
+      </div>
+      <input id="a-name" placeholder="Aapka naam" class="hidden" autocomplete="name" />
+      <input id="a-username" placeholder="Username" autocomplete="username" />
+      <input id="a-password" type="password" placeholder="Password (min 6)" autocomplete="current-password" />
+      <button id="a-submit" class="primary">Login</button>
+      <p id="a-error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="me-bar">
+        <div class="avatar" id="me-avatar"></div>
+        <div class="me-info"><b id="me-name"></b><small id="me-username"></small></div>
+        <button id="logout" title="Logout">⎋</button>
+      </div>
+      <div class="search-wrap">
+        <input id="search" placeholder="Username ya naam se search karein…" autocomplete="off" />
+      </div>
+      <div id="list" class="list"></div>
+    </aside>
+
+    <main class="chat">
+      <div id="empty" class="empty">Kisi user ko search karke chat shuru karein 👈</div>
+      <div id="chat-box" class="chat-box hidden">
+        <header class="chat-head">
+          <button id="back" class="back">←</button>
+          <div class="avatar" id="c-avatar"></div>
+          <div class="me-info"><b id="c-name"></b><small id="c-status"></small></div>
+        </header>
+        <div id="messages" class="messages"></div>
+        <div id="typing" class="typing"></div>
+        <div class="composer">
+          <input id="msg-input" placeholder="Message likhein…" autocomplete="off" maxlength="2000" />
+          <button id="send" class="primary">Send</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
